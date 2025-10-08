@@ -86,6 +86,14 @@ RUN chmod +x /overleaf/bin/force-history-resyncs
 # -----------------------
 COPY server-ce/config/latexmkrc /usr/local/share/latexmk/LatexMk
 
+#FONTS
+
+COPY fonts/ /usr/share/fonts/
+
+RUN fc-cache -fv
+RUN mktexlsr 
+
+
 # File that controls open|closed status of the site
 # -------------------------------------------------
 ENV SITE_MAINTENANCE_FILE="/etc/overleaf/site_status"

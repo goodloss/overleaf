@@ -1,9 +1,10 @@
+name: wk-tex
 services:
     sharelatex:
         restart: always
         # Server Pro users:
         # image: quay.io/sharelatex/sharelatex-pro
-        image: sharelatex/sharelatex
+        image: sharelatex/sharelatex:wenke
         container_name: sharelatex
         depends_on:
             mongo:
@@ -11,7 +12,7 @@ services:
             redis:
                 condition: service_started
         ports:
-            - 80:80
+            - 8060:80
         stop_grace_period: 60s
         volumes:
             - ~/sharelatex_data:/var/lib/overleaf
@@ -28,8 +29,8 @@ services:
 
             # Same property, unfortunately with different names in
             # different locations
-            OVERLEAF_REDIS_HOST: redis
-            REDIS_HOST: redis
+            OVERLEAF_REDIS_HOST: redis-tex
+            REDIS_HOST: redis-tex
 
             ENABLED_LINKED_FILE_TYPES: 'project_file,project_output_file'
 
@@ -42,15 +43,15 @@ services:
             ## Set for SSL via nginx-proxy
             #VIRTUAL_HOST: 103.112.212.22
 
-            # OVERLEAF_SITE_URL: http://overleaf.example.com
+            OVERLEAF_SITE_URL: https://tex.wenke.ai
             # OVERLEAF_NAV_TITLE: Overleaf Community Edition
             # OVERLEAF_HEADER_IMAGE_URL: http://example.com/mylogo.png
             # OVERLEAF_ADMIN_EMAIL: support@it.com
 
-            # OVERLEAF_LEFT_FOOTER: '[{"text": "Another page I want to link to can be found <a href=\"here\">here</a>"} ]'
-            # OVERLEAF_RIGHT_FOOTER: '[{"text": "Hello I am on the Right"} ]'
+            OVERLEAF_LEFT_FOOTER: '[{"text": "Guoxue <a href=\"here\">here</a>"} ]'
+            OVERLEAF_RIGHT_FOOTER: '[{"text": "Hello WENKE TOOLS"} ]'
 
-            # OVERLEAF_EMAIL_FROM_ADDRESS: "hello@example.com"
+            OVERLEAF_EMAIL_FROM_ADDRESS: "hello@wenke.ai"
 
             # OVERLEAF_EMAIL_AWS_SES_ACCESS_KEY_ID:
             # OVERLEAF_EMAIL_AWS_SES_SECRET_KEY:
@@ -66,7 +67,7 @@ services:
             # OVERLEAF_EMAIL_SMTP_LOGGER: true
             # OVERLEAF_CUSTOM_EMAIL_FOOTER: "This system is run by department x"
 
-            # ENABLE_CRON_RESOURCE_DELETION: true
+            ENABLE_CRON_RESOURCE_DELETION: true
 
             ################
             ## Server Pro ##
@@ -77,14 +78,14 @@ services:
             ## so the following environment variables must be commented out to avoid compile issues.
             ##
             ## Sandboxed Compiles: https://docs.overleaf.com/on-premises/configuration/overleaf-toolkit/server-pro-only-configuration/sandboxed-compiles
-            SANDBOXED_COMPILES: 'true'
+            #SANDBOXED_COMPILES: 'true'
             ### Bind-mount source for /var/lib/overleaf/data/compiles inside the container.
-            SANDBOXED_COMPILES_HOST_DIR_COMPILES: '/home/user/sharelatex_data/data/compiles'
+            #SANDBOXED_COMPILES_HOST_DIR_COMPILES: '/home/user/sharelatex_data/data/compiles'
             ### Bind-mount source for /var/lib/overleaf/data/output inside the container.
-            SANDBOXED_COMPILES_HOST_DIR_OUTPUT: '/home/user/sharelatex_data/data/output'
+            #SANDBOXED_COMPILES_HOST_DIR_OUTPUT: '/home/user/sharelatex_data/data/output'
             ### Backwards compatibility (before Server Pro 5.5)
-            DOCKER_RUNNER: 'true'
-            SANDBOXED_COMPILES_SIBLING_CONTAINERS: 'true'
+            #DOCKER_RUNNER: 'true'
+            #SANDBOXED_COMPILES_SIBLING_CONTAINERS: 'true'
 
             ## Works with test LDAP server shown at bottom of docker compose
             # OVERLEAF_LDAP_URL: 'ldap://ldap:389'
@@ -102,6 +103,7 @@ services:
 
 
             # OVERLEAF_PROXY_LEARN: "true"
+            DEBUG_NODE: 'true'
 
     mongo:
         restart: always
@@ -126,7 +128,7 @@ services:
     redis:
         restart: always
         image: redis:6.2
-        container_name: redis
+        container_name: redis-tex
         volumes:
             - ~/redis_data:/data
 
